@@ -1,0 +1,3 @@
+[submodule "lottery-contracts/lib/openzeppelin-contracts"]
+	path = lottery-contracts/lib/openzeppelin-contracts
+	url = https://github.com/OpenZeppelin/openzeppelin-contracts
