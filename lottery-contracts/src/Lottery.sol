@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.30;
 
-import "@openzeppelin/contracts/access/Ownable.sol";
-import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
+import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
+import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 
 /**
  * @title Polygon Lottery DApp
@@ -22,9 +22,9 @@ contract Lottery is Ownable, ReentrancyGuard {
     bool public isRoundActive;
     
     // Fee structure (basis points: 100 = 1%)
-    uint256 public constant HOUSE_FEE_BPS = 500;    // 5%
-    uint256 public constant VRF_FEE_BPS = 100;      // 1%
-    uint256 public constant PRIZE_POOL_BPS = 9400;  // 94%
+    uint256 public constant HOUSE_FEE_BPS = 500; // 5%
+    uint256 public constant VRF_FEE_BPS = 100; // 1%
+    uint256 public constant PRIZE_POOL_BPS = 9400; // 94%
     
     // Player management
     mapping(uint256 => address[]) public roundPlayers;
@@ -62,7 +62,7 @@ contract Lottery is Ownable, ReentrancyGuard {
         ticketPrice = _ticketPrice;
         maxTicketsPerRound = _maxTicketsPerRound;
         roundDuration = _roundDuration;
-        currentRound = 1;
+        currentRound = 0; // Changed from 1 since _startNewRound increments it
         
         // Start the first round
         _startNewRound();
@@ -74,15 +74,13 @@ contract Lottery is Ownable, ReentrancyGuard {
      * @dev Internal function to start a new round
      */
     function _startNewRound() internal {
+        currentRound++;
         roundStartTime = block.timestamp;
         isRoundActive = true;
-        currentRound++;
-        
         emit RoundStarted(currentRound, roundStartTime);
     }
     
     // ============ PUBLIC/EXTERNAL FUNCTIONS ============
-    // (To be implemented in next steps)
     
     /**
      * @dev Get current round prize pool
